@@ -5,7 +5,9 @@
     "logic-log-plugin",
     "dev-error-overlay"
   ],
-  "migrationsPrepared": [],
+  "migrationsPrepared": [
+    "selective-view-models"
+  ],
   "files": {
     ".claude/agents/android-engineer.md": "sha256-2b600b199d118bc27e2b7b2dfaf265a0917036a9cfcfb98a27f18f2e148e33c0",
     ".claude/agents/ios-engineer.md": "sha256-49653324585b530fd69efb3006fb857411c767690ca143931271c41e0f7d7f42",
@@ -18,7 +20,7 @@
     ".geeknative/playbooks/design.md": "sha256-9e011a883b01cf31a4e2266877a03bf99810552473cbdcba0e0ea81234fa2ff1",
     ".geeknative/playbooks/engineering.md": "sha256-9e072e55dfd4510b676ebc028aba6ba02daecb24ffa072f9f4816cbc27474124",
     ".geeknative/playbooks/feature.md": "sha256-d63784a2af55b93120c8fddfa9b136eefb3cbeb9810d95e30d769bd7c54466f3",
-    ".geeknative/playbooks/logic.md": "sha256-e64351884604514b9ef80dbbe5708e8a6151cc4a4f4fee720d1a9e0629a37ff4",
+    ".geeknative/playbooks/logic.md": "sha256-ab3de206ba971d8f1de1177067e0aca3c8d796875d357e5f56c8f48f8077f4a2",
     ".geeknative/playbooks/notifications.md": "sha256-dd6236b9834d1ccf591fd66f94e3afc1548cf8c40e057b86669abaec642c97a2",
     ".geeknative/playbooks/platform-specific.md": "sha256-246048a1652f4867c4102f32a0dc322ad10719ea7ee8046d2f2a674e720615e4",
     ".geeknative/playbooks/product.md": "sha256-4b217ac47bb2670d831385f040c885afcf0e734765e629a9ef5427a63a3ebbe7",
@@ -26,8 +28,8 @@
   },
   "blocks": {
     "AGENTS.md": "sha256-31182b3f7b0f44de5021bd22e8d26d1e986500bbdd4ac40f7c23787d5d3d7b9e",
-    "apps/android/AGENTS.md": "sha256-b855610a933e0e84457252960cc9037e4fc9b43c6b169cb5e0843d4804adc25e",
-    "apps/ios/AGENTS.md": "sha256-c25e50960607aefba8c502261fb7a6ab1ebda7a28bc44bc40279cc82c02e1f56",
+    "apps/android/AGENTS.md": "sha256-5a13119d36168a1e3bbed88b027f9d070a00ef120d4ddd1c02564a177681ef0a",
+    "apps/ios/AGENTS.md": "sha256-080ffcdd3007cac80907b1a3c39bc06d608d084937de710e0fd047a0952b08a5",
     "apps/web/AGENTS.md": "sha256-e77feec48080d40661387239a58f5bd979084d2d779e3b5ef1d87cc9f8578c2e",
     "CLAUDE.md": "sha256-5bef0e642c202e950cff4b495c2563c5a3586255c1dbac2035c3f9b5967f9fbf"
   }

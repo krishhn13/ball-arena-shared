@@ -15,6 +15,6 @@
   },
   "devDependencies": {
     "firebase-admin": "^13.6.0",
-    "geeknative": "file:.geeknative/geeknative-0.1.1-c832ab3c.tgz"
+    "geeknative": "file:.geeknative/geeknative-0.1.1-61b290ef.tgz"
   }
 }
