@@ -100,7 +100,7 @@ export class HomeStep {
 export class HomeStore {
     free(): void;
     [Symbol.dispose](): void;
-    dispatch(action: HomeAction): HomeEffect[];
+    dispatch(action: HomeAction): HomeStep;
     constructor();
     state(): HomeState;
 }
@@ -159,7 +159,7 @@ export class SettingsStep {
 export class SettingsStore {
     free(): void;
     [Symbol.dispose](): void;
-    dispatch(action: SettingsAction): SettingsEffect[];
+    dispatch(action: SettingsAction): SettingsStep;
     constructor(stored?: string | null);
     state(): SettingsState;
 }

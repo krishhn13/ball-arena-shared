@@ -1240,8 +1240,8 @@ impl HomeStore {
     }
 
     #[wasm_bindgen(js_name = dispatch)]
-    pub fn dispatch(&mut self, action: HomeAction) -> Vec<HomeEffect> {
-        self.inner.dispatch(HomeAction::into_logic(action)).into_iter().map(|value| HomeEffect::from_logic(value)).collect()
+    pub fn dispatch(&mut self, action: HomeAction) -> HomeStep {
+        HomeStep::from_logic(self.inner.dispatch(HomeAction::into_logic(action)))
     }
 
 }
@@ -1264,8 +1264,8 @@ impl SettingsStore {
     }
 
     #[wasm_bindgen(js_name = dispatch)]
-    pub fn dispatch(&mut self, action: SettingsAction) -> Vec<SettingsEffect> {
-        self.inner.dispatch(SettingsAction::into_logic(action)).into_iter().map(|value| SettingsEffect::from_logic(value)).collect()
+    pub fn dispatch(&mut self, action: SettingsAction) -> SettingsStep {
+        SettingsStep::from_logic(self.inner.dispatch(SettingsAction::into_logic(action)))
     }
 
 }

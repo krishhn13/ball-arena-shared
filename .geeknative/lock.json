@@ -3,11 +3,11 @@
   "migrations": [
     "favicon-ico",
     "logic-log-plugin",
-    "dev-error-overlay"
-  ],
-  "migrationsPrepared": [
+    "dev-error-overlay",
+    "dispatch-returns-step",
     "selective-view-models"
   ],
+  "migrationsPrepared": [],
   "files": {
     ".claude/agents/android-engineer.md": "sha256-2b600b199d118bc27e2b7b2dfaf265a0917036a9cfcfb98a27f18f2e148e33c0",
     ".claude/agents/ios-engineer.md": "sha256-49653324585b530fd69efb3006fb857411c767690ca143931271c41e0f7d7f42",

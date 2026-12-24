@@ -104,9 +104,9 @@ final class HomeViewModel {
     }
 
     func start() {
-        let effects = store.dispatch(action: App.start())
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.start())
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -115,9 +115,9 @@ final class HomeViewModel {
     }
 
     func pause() {
-        let effects = store.dispatch(action: App.pause())
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.pause())
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -126,9 +126,9 @@ final class HomeViewModel {
     }
 
     func resume() {
-        let effects = store.dispatch(action: App.resume())
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.resume())
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -137,9 +137,9 @@ final class HomeViewModel {
     }
 
     func reset() {
-        let effects = store.dispatch(action: App.reset())
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.reset())
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -148,9 +148,9 @@ final class HomeViewModel {
     }
 
     func chooseBenchmark(benchmark: Benchmark) {
-        let effects = store.dispatch(action: App.chooseBenchmark(benchmark: benchmark))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.chooseBenchmark(benchmark: benchmark))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -159,9 +159,9 @@ final class HomeViewModel {
     }
 
     func setInitialBalls(initialBalls: Int32) {
-        let effects = store.dispatch(action: App.setInitialBalls(initialBalls: initialBalls))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setInitialBalls(initialBalls: initialBalls))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -170,9 +170,9 @@ final class HomeViewModel {
     }
 
     func setSpeed(speed: Double) {
-        let effects = store.dispatch(action: App.setSpeed(speed: speed))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setSpeed(speed: speed))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -181,9 +181,9 @@ final class HomeViewModel {
     }
 
     func setRadius(radius: Double) {
-        let effects = store.dispatch(action: App.setRadius(radius: radius))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setRadius(radius: radius))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -192,9 +192,9 @@ final class HomeViewModel {
     }
 
     func setCap(cap: Int32) {
-        let effects = store.dispatch(action: App.setCap(cap: cap))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setCap(cap: cap))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -203,9 +203,9 @@ final class HomeViewModel {
     }
 
     func setMultiplier(multiplier: Int32) {
-        let effects = store.dispatch(action: App.setMultiplier(multiplier: multiplier))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setMultiplier(multiplier: multiplier))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -214,9 +214,9 @@ final class HomeViewModel {
     }
 
     func setSeed(seed: Int64) {
-        let effects = store.dispatch(action: App.setSeed(seed: seed))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setSeed(seed: seed))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -225,9 +225,9 @@ final class HomeViewModel {
     }
 
     func setTrails(trails: Bool) {
-        let effects = store.dispatch(action: App.setTrails(trails: trails))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setTrails(trails: trails))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -236,9 +236,9 @@ final class HomeViewModel {
     }
 
     func setGlow(glow: Bool) {
-        let effects = store.dispatch(action: App.setGlow(glow: glow))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setGlow(glow: glow))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -247,9 +247,9 @@ final class HomeViewModel {
     }
 
     func setBallCollisions(ballCollisions: Bool) {
-        let effects = store.dispatch(action: App.setBallCollisions(ballCollisions: ballCollisions))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setBallCollisions(ballCollisions: ballCollisions))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -258,9 +258,9 @@ final class HomeViewModel {
     }
 
     func setWallDuplication(wallDuplication: Bool) {
-        let effects = store.dispatch(action: App.setWallDuplication(wallDuplication: wallDuplication))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setWallDuplication(wallDuplication: wallDuplication))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -269,9 +269,9 @@ final class HomeViewModel {
     }
 
     func setArenaSize(width: Double, height: Double) {
-        let effects = store.dispatch(action: App.setArenaSize(width: width, height: height))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.setArenaSize(width: width, height: height))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -280,9 +280,9 @@ final class HomeViewModel {
     }
 
     func tick(dt: Double, width: Double, height: Double) {
-        let effects = store.dispatch(action: App.tick(dt: dt, width: width, height: height))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.tick(dt: dt, width: width, height: height))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()
@@ -291,9 +291,9 @@ final class HomeViewModel {
     }
 
     func reportFrame(fps: Double, memoryMb: Double) {
-        let effects = store.dispatch(action: App.reportFrame(fps: fps, memoryMb: memoryMb))
-        apply(store.state())
-        for effect in effects {
+        let step = store.dispatch(action: App.reportFrame(fps: fps, memoryMb: memoryMb))
+        apply(step.state)
+        for effect in step.effects {
             switch effect {
             case .none:
                 repository.none()

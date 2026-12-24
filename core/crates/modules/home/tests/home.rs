@@ -37,7 +37,7 @@ fn store_loads_once_and_dispatch_matches_reduce() {
     assert_eq!(store.state(), home_load());
     let action = HomeAction::Start;
     let step = home_reduce(store.state(), action.clone());
-    assert_eq!(store.dispatch(action), step.effects);
+    assert_eq!(store.dispatch(action), step);
     assert_eq!(store.state(), step.state);
 }
 

@@ -31,8 +31,10 @@ function createHomeHandle(): HomeHandle {
       return () => listeners.delete(listener)
     },
     dispatch(action) {
-      const effects = store.dispatch(action)
-      snapshot = store.state()
+      const step = store.dispatch(action)
+      const next = step.state
+      const effects = step.effects
+      snapshot = next
       for (const listener of listeners) listener()
       return effects
     },
@@ -59,7 +61,7 @@ async function performEffects(repository: HomeRepository, effects: HomeEffect[])
 /** Runs one action outside the screen, for tests and for a hook that has no store yet. */
 export async function performHomeAction(repository: HomeRepository, action: HomeAction) {
   const store = new HomeStore()
-  const effects = store.dispatch(action)
+  const effects = store.dispatch(action).effects
   store.free()
   await performEffects(repository, effects)
 }

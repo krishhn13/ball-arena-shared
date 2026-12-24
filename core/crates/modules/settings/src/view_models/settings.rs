@@ -45,11 +45,11 @@ impl SettingsStore {
         self.state
     }
 
-    /// Applies one action and returns the effects, in order. Does not run them.
-    pub fn dispatch(&mut self, action: SettingsAction) -> Vec<SettingsEffect> {
+    /// Applies one action and returns the next step. Does not run effects.
+    pub fn dispatch(&mut self, action: SettingsAction) -> SettingsStep {
         let step = settings_reduce(self.state, action);
         self.state = step.state;
-        step.effects
+        step
     }
 }
 

@@ -622,21 +622,13 @@ export class HomeStore {
     }
     /**
      * @param {HomeAction} action
-     * @returns {HomeEffect[]}
+     * @returns {HomeStep}
      */
     dispatch(action) {
         _assertClass(action, HomeAction);
         var ptr0 = action.__destroy_into_raw();
         const ret = wasm.homestore_dispatch(this.__wbg_ptr, ptr0);
-        const v2 = [];
-        let p2 = ret[0];
-        p2 = p2 >>> 0;
-        const view2 = getDataViewMemory0();
-        for (const end2 = p2 + ret[1] * 8; p2 < end2; p2 += 8) {
-            v2.push(view2.getFloat64(p2 + 0, true));
-        }
-        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
-        return v2;
+        return HomeStep.__wrap(ret);
     }
     constructor() {
         const ret = wasm.homestore_new();
@@ -1004,15 +996,13 @@ export class SettingsStore {
     }
     /**
      * @param {SettingsAction} action
-     * @returns {SettingsEffect[]}
+     * @returns {SettingsStep}
      */
     dispatch(action) {
         _assertClass(action, SettingsAction);
         var ptr0 = action.__destroy_into_raw();
         const ret = wasm.settingsstore_dispatch(this.__wbg_ptr, ptr0);
-        var v2 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v2;
+        return SettingsStep.__wrap(ret);
     }
     /**
      * @param {string | null} [stored]

@@ -91,11 +91,11 @@ impl HomeStore {
         self.state.clone()
     }
 
-    /// Applies one action and returns the effects, in order. Does not run them.
-    pub fn dispatch(&mut self, action: HomeAction) -> Vec<HomeEffect> {
+    /// Applies one action and returns the next step. Does not run effects.
+    pub fn dispatch(&mut self, action: HomeAction) -> HomeStep {
         let step = home_reduce(self.state.clone(), action);
-        self.state = step.state;
-        step.effects
+        self.state = step.state.clone();
+        step
     }
 }
 

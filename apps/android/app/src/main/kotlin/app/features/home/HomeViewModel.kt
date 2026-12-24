@@ -154,9 +154,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun start() {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.start())
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.start())
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -167,9 +167,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun pause() {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.pause())
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.pause())
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -180,9 +180,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun resume() {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.resume())
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.resume())
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -193,9 +193,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun reset() {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.reset())
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.reset())
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -206,9 +206,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun chooseBenchmark(benchmark: Benchmark) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.chooseBenchmark(benchmark))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.chooseBenchmark(benchmark))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -219,9 +219,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setInitialBalls(initialBalls: Int) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setInitialBalls(initialBalls))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setInitialBalls(initialBalls))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -232,9 +232,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setSpeed(speed: Double) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setSpeed(speed))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setSpeed(speed))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -245,9 +245,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setRadius(radius: Double) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setRadius(radius))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setRadius(radius))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -258,9 +258,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setCap(cap: Int) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setCap(cap))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setCap(cap))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -271,9 +271,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setMultiplier(multiplier: Int) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setMultiplier(multiplier))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setMultiplier(multiplier))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -284,9 +284,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setSeed(seed: Long) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setSeed(seed))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setSeed(seed))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -297,9 +297,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setTrails(trails: Boolean) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setTrails(trails))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setTrails(trails))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -310,9 +310,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setGlow(glow: Boolean) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setGlow(glow))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setGlow(glow))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -323,9 +323,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setBallCollisions(ballCollisions: Boolean) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setBallCollisions(ballCollisions))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setBallCollisions(ballCollisions))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -336,9 +336,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setWallDuplication(wallDuplication: Boolean) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setWallDuplication(wallDuplication))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setWallDuplication(wallDuplication))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -349,9 +349,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun setArenaSize(width: Double, height: Double) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.setArenaSize(width, height))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.setArenaSize(width, height))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -362,9 +362,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun tick(dt: Double, width: Double, height: Double) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.tick(dt, width, height))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.tick(dt, width, height))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }
@@ -375,9 +375,9 @@ class HomeViewModel(private val repository: HomeRepository) : ViewModel() {
     fun reportFrame(fps: Double, memoryMb: Double) {
         viewModelScope.launch {
             val current = seed()
-            val effects = current.dispatch(app.generated.reportFrame(fps, memoryMb))
-            publish(current.state())
-            effects.forEach { effect ->
+            val step = current.dispatch(app.generated.reportFrame(fps, memoryMb))
+            publish(step.state)
+            step.effects.forEach { effect ->
                 when (effect) {
                     HomeEffect.NONE -> repository.none()
                 }

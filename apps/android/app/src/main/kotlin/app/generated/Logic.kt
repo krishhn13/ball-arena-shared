@@ -1315,7 +1315,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_logic_checksum_func_tick() and 0xFFFF) != 56179) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_logic_checksum_method_homestore_dispatch() and 0xFFFF) != 27236) {
+    if ((lib.uniffi_logic_checksum_method_homestore_dispatch() and 0xFFFF) != 19567) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_method_homestore_state() and 0xFFFF) != 57111) {
@@ -1342,7 +1342,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_logic_checksum_method_platformstorage_clear() and 0xFFFF) != 22862) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_logic_checksum_method_settingsstore_dispatch() and 0xFFFF) != 40364) {
+    if ((lib.uniffi_logic_checksum_method_settingsstore_dispatch() and 0xFFFF) != 40093) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_method_settingsstore_state() and 0xFFFF) != 34003) {
@@ -1926,7 +1926,7 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
 
 public interface HomeStoreInterface {
     
-    fun `dispatch`(`action`: HomeAction): List<HomeEffect>
+    fun `dispatch`(`action`: HomeAction): HomeStep
     
     fun `state`(): HomeState
     
@@ -2047,8 +2047,8 @@ open class HomeStore: Disposable, AutoCloseable, HomeStoreInterface
         }
     }
 
-    override fun `dispatch`(`action`: HomeAction): List<HomeEffect> {
-            return FfiConverterSequenceTypeHomeEffect.lift(
+    override fun `dispatch`(`action`: HomeAction): HomeStep {
+            return FfiConverterTypeHomeStep.lift(
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_logic_fn_method_homestore_dispatch(
@@ -3745,7 +3745,7 @@ public object FfiConverterTypePlatformStorage: FfiConverter<PlatformStorage, Lon
 
 public interface SettingsStoreInterface {
     
-    fun `dispatch`(`action`: SettingsAction): List<SettingsEffect>
+    fun `dispatch`(`action`: SettingsAction): SettingsStep
     
     fun `state`(): SettingsState
     
@@ -3867,8 +3867,8 @@ open class SettingsStore: Disposable, AutoCloseable, SettingsStoreInterface
         }
     }
 
-    override fun `dispatch`(`action`: SettingsAction): List<SettingsEffect> {
-            return FfiConverterSequenceTypeSettingsEffect.lift(
+    override fun `dispatch`(`action`: SettingsAction): SettingsStep {
+            return FfiConverterTypeSettingsStep.lift(
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_logic_fn_method_settingsstore_dispatch(
