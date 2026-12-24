@@ -25,7 +25,7 @@
     ".geeknative/templates/feature.md": "sha256-7a64b439de366710dd26d87539384bc7db1da9f30ac2c3e6046979be03671ea5"
   },
   "blocks": {
-    "AGENTS.md": "sha256-c5834193608676fe1528d72f6085e614ffc825ba538f697531fe90950419cf10",
+    "AGENTS.md": "sha256-31182b3f7b0f44de5021bd22e8d26d1e986500bbdd4ac40f7c23787d5d3d7b9e",
     "apps/android/AGENTS.md": "sha256-b855610a933e0e84457252960cc9037e4fc9b43c6b169cb5e0843d4804adc25e",
     "apps/ios/AGENTS.md": "sha256-c25e50960607aefba8c502261fb7a6ab1ebda7a28bc44bc40279cc82c02e1f56",
     "apps/web/AGENTS.md": "sha256-e77feec48080d40661387239a58f5bd979084d2d779e3b5ef1d87cc9f8578c2e",
