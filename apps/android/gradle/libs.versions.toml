@@ -14,7 +14,7 @@ robolectric = "4.17"
 desugarJdkLibs = "2.1.5"
 hotreload = "0.1.9"
 jna = "5.17.0"
-okhttp = "4.12.0"
+okhttp = "5.5.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
